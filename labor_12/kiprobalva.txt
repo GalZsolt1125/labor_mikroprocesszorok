@@ -1,0 +1,3 @@
+a ki : 0%
+b max: deriválva látszik a négyszög jel
+e pwm: állítható PWM:Period = 780us, Freq=1/780 * 10^6
