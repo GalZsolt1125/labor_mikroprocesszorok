@@ -1,17 +1,17 @@
 /* USER CODE BEGIN Header */
 /**
   ******************************************************************************
-- @file           : main.c
-- @brief          : Main program body
+  * @file           : main.c
+  * @brief          : Main program body
   ******************************************************************************
-- @attention
+  * @attention
   *
-- Copyright (c) 2026 STMicroelectronics.
-- All rights reserved.
+  * Copyright (c) 2026 STMicroelectronics.
+  * All rights reserved.
   *
-- This software is licensed under terms that can be found in the LICENSE file
-- in the root directory of this software component.
-- If no LICENSE file comes with this software, it is provided AS-IS.
+  * This software is licensed under terms that can be found in the LICENSE file
+  * in the root directory of this software component.
+  * If no LICENSE file comes with this software, it is provided AS-IS.
   *
   ******************************************************************************
   */
@@ -91,8 +91,8 @@ static void I2C_Bus_Recovery(void)
 /* USER CODE END 0 */
 
 /**
-- @brief  The application entry point.
-- @retval int
+  * @brief  The application entry point.
+  * @retval int
   */
 int main(void)
 {
@@ -126,6 +126,14 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   OLED_Init();
+  OLED_Fill(Black);
+  OLED_SetCursor(2, 12);
+  OLED_WriteString("Gal Zsolt", Font_11x18, White);
+  OLED_SetCursor(2, 36);
+  OLED_WriteString("Sapientia", Font_11x18, White);
+  OLED_UpdateScreen();
+  HAL_Delay(1500);
+
   Motor_init();
 
   char display_char[20];
@@ -207,14 +215,14 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 	  /* [panel] A kijelzo frissitese az I2C-n kb. 0,1 s, ezert csak 0,2 s-onkent rajzolunk,
-- a gombokat viszont 10 ms-onkent nezzuk. (A Nucleos grafikon itt nincs.) */
+  * a gombokat viszont 10 ms-onkent nezzuk. (A Nucleos grafikon itt nincs.) */
 	  if (HAL_GetTick() - kijelzo_ido >= 200)
 	  {
 		  kijelzo_ido = HAL_GetTick();
 		  OLED_Fill(Black);
 
 		  OLED_SetCursor(2, 0);
-		  OLED_WriteString("MOTOR", Font_11x18, White);
+		  OLED_WriteString("ZSOLT", Font_11x18, White);
 
 		  sprintf(display_char, "SW %d%d%d%d", (switch_state & 1) ? 1 : 0, (switch_state & 2) ? 1 : 0,
 				  (switch_state & 4) ? 1 : 0, (switch_state & 8) ? 1 : 0);
@@ -251,8 +259,8 @@ int main(void)
 }
 
 /**
-- @brief System Clock Configuration
-- @retval None
+  * @brief System Clock Configuration
+  * @retval None
   */
 void SystemClock_Config(void)
 {
@@ -265,7 +273,7 @@ void SystemClock_Config(void)
   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
 
   /** Initializes the RCC Oscillators according to the specified parameters
-- in the RCC_OscInitTypeDef structure.
+  * in the RCC_OscInitTypeDef structure.
   */
   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSE;
   RCC_OscInitStruct.HSEState = RCC_HSE_ON;
@@ -300,8 +308,8 @@ void SystemClock_Config(void)
 /* USER CODE END 4 */
 
 /**
-- @brief  This function is executed in case of error occurrence.
-- @retval None
+  * @brief  This function is executed in case of error occurrence.
+  * @retval None
   */
 void Error_Handler(void)
 {
@@ -323,11 +331,11 @@ void Error_Handler(void)
 }
 #ifdef USE_FULL_ASSERT
 /**
-- @brief  Reports the name of the source file and the source line number
--         where the assert_param error has occurred.
-- @param  file: pointer to the source file name
-- @param  line: assert_param error line source number
-- @retval None
+  * @brief  Reports the name of the source file and the source line number
+  *         where the assert_param error has occurred.
+  * @param  file: pointer to the source file name
+  * @param  line: assert_param error line source number
+  * @retval None
   */
 void assert_failed(uint8_t *file, uint32_t line)
 {

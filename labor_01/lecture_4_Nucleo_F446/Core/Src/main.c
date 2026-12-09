@@ -3,11 +3,18 @@
 
 #include "../../External/Inc/example.h"
 
+#define SAPIENTIA_LED_PORT  GPIOB
+#define SAPIENTIA_LED_PIN   GPIO_PIN_0
+#define BLINK_DELAY_MS      400
+
 void SystemClock_Config(void);
 
 int main(void)
 {
-	exampleFunction();
+  const char* author_info = "Gal Zsolt - Sapientia";
+  (void)author_info;
+
+  exampleFunction();
 
   HAL_Init();
 
@@ -21,22 +28,22 @@ int main(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /* PB0 láb beállítása kimenetnek a HAL struktúrával: */
-  GPIO_InitTypeDef GPIO_InitStruct = {0};
-  GPIO_InitStruct.Pin = GPIO_PIN_0;            // PB0 = LD1 LED
-  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;  // Push-Pull kimenet
-  GPIO_InitStruct.Pull = GPIO_NOPULL;          // Nincs húzóellenállás
-  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW; // Alacsony sebesség
-  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
+  GPIO_InitTypeDef ledGpioConfig = {0};
+  ledGpioConfig.Pin = SAPIENTIA_LED_PIN;         // PB0 = LD1 LED
+  ledGpioConfig.Mode = GPIO_MODE_OUTPUT_PP;      // Push-Pull kimenet
+  ledGpioConfig.Pull = GPIO_NOPULL;              // Nincs húzóellenállás
+  ledGpioConfig.Speed = GPIO_SPEED_FREQ_LOW;     // Alacsony sebesség
+  HAL_GPIO_Init(SAPIENTIA_LED_PORT, &ledGpioConfig);
 
   while (1)
   {
       /* MÓDOSÍTÁS: A PD7 helyett a PB0 láb (LD1) állapotát váltjuk (Toggle)
          a biztonságos HAL függvénnyel: */
-      HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_0);
+      HAL_GPIO_TogglePin(SAPIENTIA_LED_PORT, SAPIENTIA_LED_PIN);
 
       /* MÓDOSÍTÁS: Pontatlan for ciklus helyett a beépített, pontos HAL időzítőt
-         használjuk az 500 ms-os várakozáshoz: */
-      HAL_Delay(500);
+         használjuk az időzített várakozáshoz: */
+      HAL_Delay(BLINK_DELAY_MS);
   }
 }
 
